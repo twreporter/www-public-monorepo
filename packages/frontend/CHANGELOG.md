@@ -3,6 +3,22 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [0.1.0-beta.55](https://github.com/twreporter/www-public-monorepo/compare/www-frontend@0.1.0-beta.54...www-frontend@0.1.0-beta.55) (2026-11-30)
+
+
+### Bug Fixes
+
+* address review comments ([64d03ae](https://github.com/twreporter/www-public-monorepo/commit/64d03aeaebf402d249b27fc8f64f9bd7e6a19771))
+
+
+### Features
+
+* add article page and related components ([367481c](https://github.com/twreporter/www-public-monorepo/commit/367481c2b3cdfa1f9b371d8bab732c0a7e165568))
+
+
+
+
+
 # [0.1.0-beta.54](https://github.com/twreporter/www-public-monorepo/compare/www-frontend@0.1.0-beta.53...www-frontend@0.1.0-beta.54) (2026-10-27)
 
 

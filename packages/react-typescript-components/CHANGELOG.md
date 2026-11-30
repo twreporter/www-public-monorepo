@@ -3,6 +3,22 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [0.1.0-beta.32](https://github.com/twreporter/www-public-monorepo/compare/@twreporter/react-typescript-components@0.1.0-beta.31...@twreporter/react-typescript-components@0.1.0-beta.32) (2026-11-30)
+
+
+### Bug Fixes
+
+* **react-typescript-components:** build failed ([692a48c](https://github.com/twreporter/www-public-monorepo/commit/692a48c2cd469b39a178d50487cb7e61f5ef2ce6))
+
+
+### Features
+
+* add article page and related components ([367481c](https://github.com/twreporter/www-public-monorepo/commit/367481c2b3cdfa1f9b371d8bab732c0a7e165568))
+
+
+
+
+
 # [0.1.0-beta.31](https://github.com/twreporter/www-public-monorepo/compare/@twreporter/react-typescript-components@0.1.0-beta.30...@twreporter/react-typescript-components@0.1.0-beta.31) (2026-06-08)
 
 

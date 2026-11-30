@@ -3,6 +3,23 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [0.2.0-beta.28](https://github.com/twreporter/www-public-monorepo/compare/@twreporter/lexical-editor@0.2.0-beta.27...@twreporter/lexical-editor@0.2.0-beta.28) (2026-11-30)
+
+
+### Bug Fixes
+
+* **cms:** validate code in embedded editor ([f683289](https://github.com/twreporter/www-public-monorepo/commit/f6832891c61707f27f3ab689cb79d38a8310fee3))
+
+
+### Features
+
+* add article page and related components ([367481c](https://github.com/twreporter/www-public-monorepo/commit/367481c2b3cdfa1f9b371d8bab732c0a7e165568))
+* **cms:** add `heroEmbedded` field to Post list ([eef2e65](https://github.com/twreporter/www-public-monorepo/commit/eef2e65a19a45cab1dce532513c9274145b5a206))
+
+
+
+
+
 # [0.2.0-beta.27](https://github.com/twreporter/www-public-monorepo/compare/@twreporter/lexical-editor@0.2.0-beta.26...@twreporter/lexical-editor@0.2.0-beta.27) (2026-10-20)
 
 

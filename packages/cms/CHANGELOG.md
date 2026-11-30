@@ -3,6 +3,23 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [0.1.0-beta.56](https://github.com/twreporter/www-public-monorepo/compare/www-cms@0.1.0-beta.55...www-cms@0.1.0-beta.56) (2026-11-30)
+
+
+### Bug Fixes
+
+* **cms:** add field config for lexical editor ([0ebbd86](https://github.com/twreporter/www-public-monorepo/commit/0ebbd86d357c56f4a77c6e5afc20a447f2151864))
+
+
+### Features
+
+* **cms:** add `heroEmbedded` field to Post list ([eef2e65](https://github.com/twreporter/www-public-monorepo/commit/eef2e65a19a45cab1dce532513c9274145b5a206))
+* **cms:** change style theme with post style ([3b7d3e4](https://github.com/twreporter/www-public-monorepo/commit/3b7d3e421182c8a0d409d3bbb4092f73db7feb6c))
+
+
+
+
+
 # [0.1.0-beta.55](https://github.com/twreporter/www-public-monorepo/compare/www-cms@0.1.0-beta.54...www-cms@0.1.0-beta.55) (2026-10-27)
 
 **Note:** Version bump only for package www-cms
