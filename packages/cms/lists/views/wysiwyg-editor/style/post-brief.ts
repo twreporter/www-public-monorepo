@@ -10,7 +10,7 @@ export const PostBriefStyleWrapper = styled.div`
     width: 100%;
     margin-inline: auto;
     padding: 48px 24px;
-    font-family: 'Noto Serif TC', serif;
+    font-family: 'Merriweather', 'source-han-serif-tc', serif;
     font-size: 20px;
     font-weight: 700;
     line-height: 1.7;

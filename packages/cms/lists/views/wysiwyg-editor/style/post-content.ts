@@ -276,7 +276,13 @@ export const PostContentStyleWrapper = styled.div`
           margin-bottom: 40px;
           clear: both;
         }
-        > .TwreporterTheme__paragraph { clear: none; margin-bottom: 40px; }
+        /* Match the block-specific margin resets above, now that grid gap
+           no longer separates these top-level blocks. */
+        > .TwreporterTheme__paragraph,
+        > .TwreporterTheme__ul,
+        > .TwreporterTheme__ol,
+        > .TwreporterTheme__wwwQuote { margin-bottom: 40px; }
+        > .TwreporterTheme__paragraph { clear: none; }
         > :last-child { margin-bottom: 0; }
         > .TwreporterTheme__image,
         > .TwreporterTheme__slideshow { width: 100%; }
@@ -299,25 +305,24 @@ export const PostContentStyleWrapper = styled.div`
         > .TwreporterTheme__image:not(.right) + .TwreporterTheme__image:not(.right) {
           padding-top: 0;
         }
-        > .TwreporterTheme__image:not(.small):has(+ .TwreporterTheme__paragraph) {
-          figure { position: relative; }
+        /* Floats let paragraphs use the reading column while subsequent
+           cleared blocks account for the full caption/control height.
+           Right images already float as a whole, including their caption. */
+        > .TwreporterTheme__image:not(.small):not(.right):has(+ .TwreporterTheme__paragraph) {
+          figure { display: block; }
           .Image__caption {
-            position: absolute;
-            grid-column: auto;
-            top: 100%;
-            right: 0;
+            float: right;
             width: calc((100% - 64px) / 3);
+            margin-bottom: 40px;
           }
-          &.right .Image__caption { width: calc((100% * 3 - 64px) / 5); }
         }
         > .TwreporterTheme__slideshow:has(+ .TwreporterTheme__paragraph) {
-          .SlideShow__container { position: relative; }
+          .SlideShow__container { display: block; }
           .SlideShow__body {
-            position: absolute;
-            grid-column: auto;
-            top: 100%;
-            right: 0;
+            float: right;
+            clear: none;
             width: calc((100% - 64px) / 3);
+            margin-bottom: 40px;
           }
         }
         .TwreporterTheme__image {
