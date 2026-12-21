@@ -3,6 +3,18 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [0.1.0-beta.59](https://github.com/twreporter/www-public-monorepo/compare/www-cms@0.1.0-beta.58...www-cms@0.1.0-beta.59) (2026-12-21)
+
+
+### Bug Fixes
+
+* address defects in article page ([82389e8](https://github.com/twreporter/www-public-monorepo/commit/82389e810bcb610a1de30c80655fe2a2812bd476))
+* address review comments ([1403def](https://github.com/twreporter/www-public-monorepo/commit/1403defd06d573b8912dc59ad61064df1eb4d59c))
+
+
+
+
+
 # [0.1.0-beta.58](https://github.com/twreporter/www-public-monorepo/compare/www-cms@0.1.0-beta.57...www-cms@0.1.0-beta.58) (2026-12-16)
 
 

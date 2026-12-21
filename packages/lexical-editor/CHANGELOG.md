@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [0.2.0-beta.30](https://github.com/twreporter/www-public-monorepo/compare/@twreporter/lexical-editor@0.2.0-beta.29...@twreporter/lexical-editor@0.2.0-beta.30) (2026-12-21)
+
+
+### Bug Fixes
+
+* address defects in article page ([82389e8](https://github.com/twreporter/www-public-monorepo/commit/82389e810bcb610a1de30c80655fe2a2812bd476))
+
+
+
+
+
 # [0.2.0-beta.29](https://github.com/twreporter/www-public-monorepo/compare/@twreporter/lexical-editor@0.2.0-beta.28...@twreporter/lexical-editor@0.2.0-beta.29) (2026-12-14)
 
 
