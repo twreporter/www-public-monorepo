@@ -41,15 +41,17 @@ export function articleRevalidationSlugs(
 export async function revalidateArticles(slugs: string[]): Promise<void> {
   if (slugs.length === 0) return
 
-  const { url, secret } = environmentVariables.frontendRevalidation
-  if (!url || !secret) {
-    console.warn(
-      `Skipped frontend revalidation of ${slugs.join(', ')}: FRONTEND_REVALIDATE_URL or FRONTEND_REVALIDATE_SECRET is unset`
-    )
-    return
-  }
-
+  // Everything below sits inside the try, including the config read, so this
+  // function cannot reject into the awaited `afterOperation` hook.
   try {
+    const { url, secret } = environmentVariables.frontendRevalidation
+    if (!url || !secret) {
+      console.warn(
+        `Skipped frontend revalidation of ${slugs.join(', ')}: FRONTEND_REVALIDATE_URL or FRONTEND_REVALIDATE_SECRET is unset`
+      )
+      return
+    }
+
     const response = await fetch(url, {
       method: 'POST',
       headers: {
