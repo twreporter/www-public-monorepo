@@ -3,6 +3,18 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [0.1.0-beta.59](https://github.com/twreporter/www-public-monorepo/compare/www-frontend@0.1.0-beta.58...www-frontend@0.1.0-beta.59) (2026-12-22)
+
+
+### Bug Fixes
+
+* address review comments ([afdc1c7](https://github.com/twreporter/www-public-monorepo/commit/afdc1c710ee8f64ddf5b139a34039375ce5be9d0))
+* purge article cache when post change ([16f428b](https://github.com/twreporter/www-public-monorepo/commit/16f428bcf0ac88f097499008bb34394980781706))
+
+
+
+
+
 # [0.1.0-beta.58](https://github.com/twreporter/www-public-monorepo/compare/www-frontend@0.1.0-beta.57...www-frontend@0.1.0-beta.58) (2026-12-21)
 
 

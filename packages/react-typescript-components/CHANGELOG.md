@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [0.1.0-beta.34](https://github.com/twreporter/www-public-monorepo/compare/@twreporter/react-typescript-components@0.1.0-beta.33...@twreporter/react-typescript-components@0.1.0-beta.34) (2026-12-22)
+
+
+### Bug Fixes
+
+* address review comments ([afdc1c7](https://github.com/twreporter/www-public-monorepo/commit/afdc1c710ee8f64ddf5b139a34039375ce5be9d0))
+
+
+
+
+
 # [0.1.0-beta.33](https://github.com/twreporter/www-public-monorepo/compare/@twreporter/react-typescript-components@0.1.0-beta.32...@twreporter/react-typescript-components@0.1.0-beta.33) (2026-12-14)
 
 

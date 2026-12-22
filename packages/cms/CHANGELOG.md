@@ -3,6 +3,18 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [0.1.0-beta.60](https://github.com/twreporter/www-public-monorepo/compare/www-cms@0.1.0-beta.59...www-cms@0.1.0-beta.60) (2026-12-22)
+
+
+### Bug Fixes
+
+* purge article cache when post change ([16f428b](https://github.com/twreporter/www-public-monorepo/commit/16f428bcf0ac88f097499008bb34394980781706))
+* update env var & wrap try catch to config ([b6b9b50](https://github.com/twreporter/www-public-monorepo/commit/b6b9b50fab9223cf069c04f3c04b3db207163e37))
+
+
+
+
+
 # [0.1.0-beta.59](https://github.com/twreporter/www-public-monorepo/compare/www-cms@0.1.0-beta.58...www-cms@0.1.0-beta.59) (2026-12-21)
 
 
