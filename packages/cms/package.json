@@ -9,7 +9,9 @@
     "build": "keystone build --no-prisma",
     "db-migrate": "prisma migrate deploy",
     "postinstall": "keystone postinstall",
-    "generate-migrate": "keystone build --no-ui && prisma migrate dev"
+    "generate-migrate": "keystone build --no-ui && prisma migrate dev",
+    "test:revalidate": "node --test tests/revalidate.test.mjs",
+    "test:admin-metadata-cache": "node --test tests/admin-metadata-cache.test.mjs"
   },
   "dependencies": {
     "@dnd-kit/core": "^6.2.0",

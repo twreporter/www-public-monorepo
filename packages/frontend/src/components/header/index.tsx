@@ -5,12 +5,15 @@ import { usePathname } from 'next/navigation'
 import Header from '@twreporter/react-typescript-components/lib/header'
 // contexts
 import { BaseContext } from '@/contexts'
-import { useSiteArticleTheme } from '@/contexts/article-theme'
+import type { ArticleTheme } from '@/components/article/theme'
 
-const UniversalHeader = () => {
+const UniversalHeader = ({
+  theme = 'normal',
+}: {
+  theme?: ArticleTheme | 'transparent'
+}) => {
   const { releaseBranch } = useContext(BaseContext)
   const pathname = usePathname()
-  const theme = useSiteArticleTheme()
   const [referrer, setReferrer] = useState('')
   useEffect(() => {
     setReferrer(document.referrer)

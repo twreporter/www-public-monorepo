@@ -6,6 +6,8 @@ const {
   IMAGES_RESIZED_URL,
   IMAGES_STORAGE_PATH,
   RELEASE_BRANCH,
+  FRONTEND_REVALIDATE_URL,
+  FRONTEND_REVALIDATE_SECRET,
 } = process.env
 
 const environmentVariables = {
@@ -22,6 +24,12 @@ const environmentVariables = {
     storagePath: IMAGES_STORAGE_PATH || 'public/images',
   },
   releaseBranch: RELEASE_BRANCH || 'master',
+  // Purges a published article from the frontend cache. Both are optional:
+  // without them the frontend just falls back to its own revalidate window.
+  frontendRevalidation: {
+    url: FRONTEND_REVALIDATE_URL || '',
+    secret: FRONTEND_REVALIDATE_SECRET || '',
+  },
 }
 
 export default environmentVariables

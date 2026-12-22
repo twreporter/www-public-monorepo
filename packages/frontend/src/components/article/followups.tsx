@@ -43,9 +43,6 @@ export default function Followups({
       <ol className="flex list-none flex-col gap-12">
         {followups.map((followup) => {
           const date = articleDate(followup.publishedDate ?? undefined)
-            .split('/')
-            .map((part) => (part ? part.padStart(2, '0') : part))
-            .join('/')
           return (
             <li
               key={followup.id}

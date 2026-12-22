@@ -17,10 +17,9 @@ export default function RelatedArticleCard({
 }: RelatedArticleCardProps) {
   const image = articleImageUrl(post.ogImage)
   const date = articleDate(post.publishedDate)
-  const route =
-    post.isInteractiveRoute
-      ? INTERNAL_ROUTES.interactiveArticle
-      : INTERNAL_ROUTES.article
+  const route = post.isInteractiveRoute
+    ? INTERNAL_ROUTES.interactiveArticle
+    : INTERNAL_ROUTES.article
 
   return (
     <Link

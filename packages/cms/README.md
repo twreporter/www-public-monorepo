@@ -40,3 +40,27 @@ or
 ```bash
 npm run dev
 ```
+
+## Purging the frontend cache on publish
+
+The frontend caches published articles for two hours. To avoid making editors
+wait that long, the `Post` list's `afterOperation` hook asks the frontend to
+purge an article as soon as it is published, unpublished, renamed or deleted
+(see [lists/utils/revalidate.ts](lists/utils/revalidate.ts)).
+
+Two environment variables turn it on:
+
+| Variable | Value |
+| --- | --- |
+| `FRONTEND_REVALIDATE_URL` | The frontend's revalidation endpoint, e.g. `https://www.twreporter.org/api/revalidate` |
+| `FRONTEND_REVALIDATE_SECRET` | A shared secret; must match `REVALIDATE_SECRET` on the frontend |
+
+Both are optional. With either unset the hook logs a warning and does nothing,
+and the frontend falls back to its own two-hour window — so a local CMS needs
+no extra setup. A purge that fails never fails the editor's save.
+
+Run the hook's tests with:
+
+```bash
+yarn test:revalidate
+```

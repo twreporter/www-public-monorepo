@@ -1,5 +1,3 @@
-'use client'
-
 import { P1 } from '@twreporter/react-typescript-components/lib/text/paragraph'
 import { articleDate } from '@/components/article/lexical/data'
 
@@ -11,15 +9,15 @@ type LicenseProps = {
 }
 
 const License = ({
-  license = 'Creative-Commons',
+  license = 'cc',
   publishedDate = '',
   createdAt,
-  id = '',
+  id,
 }: LicenseProps) => {
   const year = articleDate(publishedDate || createdAt).split('/')[0]
   const licenseText =
     typeof license === 'string' && license.toLowerCase() === 'copyrighted'
-      ? `© ${year} All rights reserved.`
+      ? `©${year ? ` ${year}` : ''} All rights reserved.`
       : '本文僅文字內容依 CC 創用姓名標示－非商業性－禁止改作 3.0 台灣授權條款釋出，文中照片不在此授權範圍內。'
 
   return (

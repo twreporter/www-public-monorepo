@@ -1,9 +1,7 @@
 import type { Metadata } from 'next'
 import Script from 'next/script'
 // components
-import Header from '@/components/header'
 import Footer from '@/components/footer'
-import MainContent from '@/components/main-content'
 
 // These styles apply to every route in the application
 import './globals.css'
@@ -20,7 +18,8 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en">
+    // biome-ignore lint/a11y/useValidLang: zh-Hant is a valid BCP 47 language tag; Biome 2.1 only accepts region subtags.
+    <html lang="zh-Hant">
       <head>
         <Script
           id="adobe-fonts"
@@ -40,8 +39,7 @@ export default function RootLayout({
         />
       </head>
       <body className="tracking-[0.4px] leading-[1.4] antialiased selection:bg-supportive-heavy selection:text-gray-white">
-        <Header />
-        <MainContent>{children}</MainContent>
+        {children}
         <Footer />
       </body>
     </html>

@@ -1,9 +1,19 @@
+import { SITE_URL } from '@/constants/site'
 import type { Metadata } from 'next'
 import { notFound, redirect } from 'next/navigation'
 import { fetchArticle } from '@/fetchers/server/article'
 import ArticlePage from '@/components/article'
 import { INTERNAL_ROUTES } from '@/constants/routes'
 import { articleImageUrl } from '@/components/article/lexical/data'
+
+// Articles change infrequently; regenerate on demand after two hours.
+// Next only accepts a literal here, so keep it in step with
+// ARTICLE_REVALIDATE_SECONDS in @/constants/cache.
+export const revalidate = 7200
+
+export function generateStaticParams() {
+  return []
+}
 
 type Props = { params: Promise<{ slug: string }> }
 
@@ -16,14 +26,21 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const route = article.isInteractiveRoute
     ? INTERNAL_ROUTES.interactiveArticle
     : INTERNAL_ROUTES.article
-  const url = `https://www.twreporter.org${route}/${encodeURIComponent(slug)}`
+  const url = new URL(`${route}/${encodeURIComponent(slug)}`, SITE_URL).href
   return {
-    title, description: article.ogDescription,
+    title,
+    description: article.ogDescription,
     alternates: { canonical: url },
     openGraph: {
-      title, description: article.ogDescription, type: 'article', url,
-      publishedTime: article.publishedDate, modifiedTime: article.updatedDate,
-      images: image ? [image] : [], locale: 'zh_TW', siteName: '報導者 The Reporter',
+      title,
+      description: article.ogDescription,
+      type: 'article',
+      url,
+      publishedTime: article.publishedDate,
+      modifiedTime: article.updatedDate,
+      images: image ? [image] : [],
+      locale: 'zh_TW',
+      siteName: '報導者 The Reporter',
     },
   }
 }
@@ -33,7 +50,9 @@ export default async function Page({ params }: Props) {
   const article = await fetchArticle(slug)
   if (!article) notFound()
   if (article.isInteractiveRoute) {
-    redirect(`${INTERNAL_ROUTES.interactiveArticle}/${encodeURIComponent(slug)}`)
+    redirect(
+      `${INTERNAL_ROUTES.interactiveArticle}/${encodeURIComponent(slug)}`
+    )
   }
   return <ArticlePage article={article} />
 }

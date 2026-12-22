@@ -18,6 +18,7 @@ async function refreshToken(): Promise<void> {
 
   const res = await fetch(url, {
     method: 'POST',
+    cache: 'no-store',
     headers: {
       'Content-Type': 'application/json',
       'Cache-Control': 'no-store',

@@ -4,6 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev --turbopack",
+    "test:article": "node --test tests/article.test.cjs",
     "build": "next build",
     "start": "next start",
     "lint": "biome check .",
@@ -40,9 +41,7 @@
   "nx": {
     "targets": {
       "build": {
-        "dependsOn": [
-          "^build"
-        ]
+        "dependsOn": ["^build"]
       }
     }
   }

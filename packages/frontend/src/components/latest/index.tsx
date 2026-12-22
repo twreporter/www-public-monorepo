@@ -156,8 +156,8 @@ export const Latest: FC<LatestProps> = ({ tabs }) => {
         ))}
         {isLoading ? (
           <div className="col-span-full flex flex-col">
-            {Array.from({ length: 3 }).map((_, index) => (
-              <div key={index} className="flex flex-col pt-[24px]">
+            {['first', 'second', 'third'].map((placeholder) => (
+              <div key={placeholder} className="flex flex-col pt-[24px]">
                 {/* Tablet and below: size S */}
                 <div className="desktop:hidden">
                   <ArticleCard size={ArticleCard.Size.s} isLoading />
