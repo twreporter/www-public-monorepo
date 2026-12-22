@@ -1,5 +1,7 @@
 'use client'
 
+import { ARTICLE_CONTENT_ANCHOR_ID } from '@/constants/anchor'
+
 import { useEffect, useRef, useState } from 'react'
 import type { ArticleHeading } from '@/components/article/lexical/headings'
 import type { ArticleTheme } from '@/components/article/theme'
@@ -19,7 +21,7 @@ export default function TableOfContents({
   const toggle = useRef<HTMLButtonElement>(null)
 
   useEffect(() => {
-    const content = document.getElementById('article-content')
+    const content = document.getElementById(ARTICLE_CONTENT_ANCHOR_ID)
     const targets = headings.map(({ id }) => document.getElementById(id))
     let frame = 0
     function update() {
@@ -71,7 +73,7 @@ export default function TableOfContents({
       ref={nav}
       aria-label="文章索引"
       className={clsx(
-        'group/toc fixed inset-y-0 left-0 z-3 h-dvh font-["Noto_Sans_TC",sans-serif] text-sm font-normal leading-[1.29] tracking-[0.084px] [&[hidden]]:hidden print:hidden',
+        'group/toc fixed inset-y-0 left-0 z-3 h-dvh font-default text-sm font-normal leading-[1.29] tracking-[0.084px] [&[hidden]]:hidden print:hidden',
         open ? 'max-desktop:w-[190px]' : 'max-desktop:w-0',
         'desktop:w-[30px] desktop:hover:w-[190px] desktop:focus-within:w-[190px]',
         "desktop:before:absolute desktop:before:inset-y-0 desktop:before:left-0 desktop:before:-z-1 desktop:before:w-[10px] desktop:before:bg-[var(--article-toc-panel)] desktop:before:content-[''] desktop:hover:before:w-[190px] desktop:focus-within:before:w-[190px]"

@@ -1,5 +1,7 @@
 'use client'
 
+import { buildShareUrl, type ShareService } from '@/utils/share-url'
+
 import clsx from 'clsx'
 import Link from 'next/link'
 import {
@@ -9,8 +11,12 @@ import {
   articleToolFocusClass,
 } from '@/components/article/toolbar/control-item'
 
-const socialServices = ['facebook', 'twitter', 'line'] as const
-type SocialService = (typeof socialServices)[number]
+// Display order; the services themselves are defined in the share-url util.
+const socialServices = [
+  'facebook',
+  'twitter',
+  'line',
+] as const satisfies readonly ShareService[]
 
 export default function ArticleToolbar({
   title,
@@ -19,14 +25,12 @@ export default function ArticleToolbar({
   title: string
   topic?: string
 }) {
-  function shareTo(service: SocialService) {
-    const url = encodeURIComponent(window.location.href)
-    const endpoints: Record<string, string> = {
-      facebook: `https://www.facebook.com/sharer/sharer.php?u=${url}`,
-      twitter: `https://x.com/intent/tweet?url=${url}&text=${encodeURIComponent(title)}`,
-      line: `https://social-plugins.line.me/lineit/share?url=${url}`,
-    }
-    window.open(endpoints[service], '_blank', 'noopener,noreferrer')
+  function shareTo(service: ShareService) {
+    window.open(
+      buildShareUrl(service, { url: window.location.href, title }),
+      '_blank',
+      'noopener,noreferrer'
+    )
   }
   return (
     <nav

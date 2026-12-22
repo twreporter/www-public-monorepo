@@ -1,5 +1,7 @@
 'use client'
 
+import { ARTICLE_RELATED_POST_ANCHOR_ID } from '@/constants/anchor'
+
 import { useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
 import Link from 'next/link'
@@ -68,7 +70,7 @@ export default function TabBar({
         {showLabels && <span>收藏</span>}
       </button>
       {hasRelatedArticles && (
-        <a href="#related-articles" aria-label="相關文章">
+        <a href={`#${ARTICLE_RELATED_POST_ANCHOR_ID}`} aria-label="相關文章">
           <ArticleToolIcon name="related" />
           {showLabels && <span>相關文章</span>}
         </a>

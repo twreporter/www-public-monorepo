@@ -104,10 +104,9 @@ const ArticleCard: FC<ArticleCardProps> = ({
   image,
   tags,
 }) => {
-  const path =
-    isInteractiveRoute
-      ? INTERNAL_ROUTES.interactiveArticle
-      : INTERNAL_ROUTES.article
+  const path = isInteractiveRoute
+    ? INTERNAL_ROUTES.interactiveArticle
+    : INTERNAL_ROUTES.article
   const link = `${path}/${encodeURIComponent(slug)}`
   const { releaseBranch } = useContext(BaseContext)
 

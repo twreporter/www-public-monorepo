@@ -6,6 +6,8 @@ const readingColumn =
   'col-span-full min-w-0 tablet:col-[2/span_10] tablet:max-w-[624px] tablet:max-desktop:w-full tablet:max-desktop:justify-self-center desktop:col-[1/span_6]'
 const pageColumn =
   'col-span-full min-w-0 tablet:col-[2/span_10] tablet:max-w-[624px] tablet:max-desktop:w-full tablet:max-desktop:justify-self-center desktop:col-[4/span_6]'
+const metadataColumn =
+  'col-span-full min-w-0 tablet:col-[2/span_10] tablet:max-w-[624px] tablet:max-desktop:w-full tablet:max-desktop:justify-self-center desktop:col-[1/span_3]'
 export const richTextStyles = [
   // Keep list indentation on each item so it adds to the reading-column gutter.
   '[&_ol]:list-decimal [&_ul]:list-disc [&_li]:ml-[calc(16px+1.5em)] [&_ul>li::marker]:text-[0.65em]',
@@ -16,23 +18,20 @@ export const richTextStyles = [
 ]
 
 export const articleLayout = {
-  page: 'w-full bg-[var(--article-page)] text-[var(--article-primary)] tracking-normal [--article-font-size:18px] [--article-brief-font-size:20px] data-[text-size=110]:[--article-font-size:19.8px] data-[text-size=110]:[--article-brief-font-size:22px] data-[text-size=120]:[--article-font-size:21.6px] data-[text-size=120]:[--article-brief-font-size:24px] pb-[calc(48px+env(safe-area-inset-bottom))] desktop:pb-0 print:pb-0 [&_#related-articles]:scroll-mt-20',
+  page: 'w-full bg-[var(--article-page)] text-[var(--article-primary)] tracking-normal [--article-font-size:18px] [--article-brief-font-size:20px] data-[text-size=110]:[--article-font-size:19.8px] data-[text-size=110]:[--article-brief-font-size:22px] data-[text-size=120]:[--article-font-size:21.6px] data-[text-size=120]:[--article-brief-font-size:24px] pb-[calc(48px+env(safe-area-inset-bottom))] desktop:pb-0 print:pb-0',
   // The shared grid supplies pb-[120px]; article spacing overrides that default.
-  body: 'grid grid-cols-4 gap-x-6 gap-y-10 pt-14 pb-14! desktop:pb-24!',
-  sidebar:
-    'hidden desktop:col-[1/span_3] desktop:row-start-1 desktop:flex desktop:min-w-0 desktop:flex-col desktop:gap-20',
-  sidebarGroup: 'shrink-0',
+  body: 'grid grid-cols-4 gap-x-6 gap-y-10 pt-14 pb-14! desktop:pb-24! desktop:grid-rows-[auto_minmax(0,1fr)_auto]',
   // Six 30px controls plus five 16px gaps; the optional topic link adds 46px.
   // The growing track bounds sticky movement between the two metadata blocks.
   toolbarTrack:
-    'relative min-h-[var(--article-toolbar-height)] flex-1 print:hidden',
+    'relative hidden desktop:col-[1/span_3] desktop:row-start-2 desktop:block desktop:min-h-[var(--article-toolbar-height)] print:hidden',
   stickyToolbar:
     'sticky top-[max(0px,calc((100dvh-var(--article-toolbar-height))/2))]',
   content: subgrid,
   followups: clsx(readingColumn, 'pt-5 tablet:px-8'),
-  reading: clsx(subgrid, 'desktop:col-[4/-1] desktop:row-start-1'),
-  metadataTop: clsx(readingColumn, 'pb-5 desktop:hidden'),
-  metadataBottom: clsx(readingColumn, 'py-5 desktop:hidden'),
+  reading: clsx(subgrid, 'desktop:col-[4/-1] desktop:row-[1/span_3]'),
+  metadataTop: clsx(metadataColumn, 'pb-5 desktop:row-start-1 desktop:pb-0'),
+  metadataBottom: clsx(metadataColumn, 'py-5 desktop:row-start-3 desktop:py-0'),
   brief: clsx(
     readingColumn,
     'flex flex-col gap-5 font-title text-[length:var(--article-brief-font-size)] font-bold leading-[1.7] text-justify text-[var(--article-brief)] [overflow-wrap:anywhere] tablet:px-8',

@@ -1,4 +1,5 @@
 'use client'
+import { INTERNAL_ROUTES } from '@/constants/routes'
 import clsx from 'clsx'
 import { usePathname } from 'next/navigation'
 
@@ -9,7 +10,7 @@ export default function MainContent({
 }) {
   const pathname = usePathname()
   const isHome = pathname === '/'
-  const isArticle = pathname.startsWith('/a/')
+  const isArticle = pathname.startsWith(`${INTERNAL_ROUTES.article}/`)
 
   return (
     <main

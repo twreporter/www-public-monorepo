@@ -1,5 +1,7 @@
 'use client'
 
+import { ARTICLE_ANCHOR_ID } from '@/constants/anchor'
+
 import { useContext, useSyncExternalStore } from 'react'
 import clsx from 'clsx'
 import {
@@ -57,12 +59,12 @@ export function ArticleToolIcon({ name }: { name: ArticleIconName }) {
 }
 
 function getTextSize(): 100 | 110 | 120 {
-  const size = document.getElementById('article')?.dataset.textSize
+  const size = document.getElementById(ARTICLE_ANCHOR_ID)?.dataset.textSize
   return size === '110' ? 110 : size === '120' ? 120 : 100
 }
 
 function subscribeToTextSize(onChange: () => void) {
-  const article = document.getElementById('article')
+  const article = document.getElementById(ARTICLE_ANCHOR_ID)
   const observer = new MutationObserver(onChange)
   if (article) {
     observer.observe(article, {
@@ -105,7 +107,7 @@ export function ArticleTextSizeButton({
   const nextSize = size === 100 ? 110 : size === 110 ? 120 : 100
   const label = `文字大小 ${size}%，切換至 ${nextSize}%`
   function changeSize() {
-    const article = document.getElementById('article')
+    const article = document.getElementById(ARTICLE_ANCHOR_ID)
     if (!article) return
     const current = getTextSize()
     article.dataset.textSize = String(

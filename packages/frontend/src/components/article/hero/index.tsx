@@ -7,6 +7,7 @@ import { HeroType, Theme } from '@/enums/article'
 import type { ArticleDetail } from '@/types/article-detail'
 import { articleImageUrl } from '@/components/article/lexical/data'
 import Lexical, { contentNodes } from '@/components/article/lexical/rich-text'
+import { isFullscreenHero } from '@/components/article/hero/fullscreen'
 import HeroImage from '@/components/article/hero/image'
 
 type HeroProps = {
@@ -34,7 +35,7 @@ export default function Hero({ article, className }: HeroProps) {
     : Boolean(image)
 
   const size = article.heroSize || 'medium'
-  const isFullscreen = !isEmbedded && size === 'full' && Boolean(image)
+  const isFullscreen = isFullscreenHero(article)
 
   const heading = (
     <div
@@ -85,7 +86,7 @@ export default function Hero({ article, className }: HeroProps) {
           <HeroImage
             key={image}
             src={image}
-            alt={article.heroImage?.name || article.title}
+            alt={article.heroCaption || article.title}
             size="full"
           />
         </div>
@@ -158,7 +159,7 @@ export default function Hero({ article, className }: HeroProps) {
                   key={image}
                   src={image}
                   size={size}
-                  alt={article.heroImage?.name || article.title}
+                  alt={article.heroCaption || article.title}
                 />
               )}
             </div>

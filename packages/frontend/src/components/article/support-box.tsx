@@ -1,5 +1,3 @@
-'use client'
-
 import clsx from 'clsx'
 import { PillButton } from '@twreporter/react-typescript-components/lib/button'
 import { EXTERNAL_LINKS } from '@twreporter/react-typescript-components/lib/constants/external-links'
@@ -26,11 +24,11 @@ export default function SupportBox({ className }: { className?: string }) {
         </div>
         <PillButton
           text="贊助支持"
+          href={EXTERNAL_LINKS.monthlyDonation}
           size={PillButton.Size.l}
           type={PillButton.Type.primary}
           style={PillButton.Style.dark}
           className="w-[120px]! justify-center border-0!"
-          onClick={() => window.location.assign(EXTERNAL_LINKS.monthlyDonation)}
         />
       </div>
     </div>

@@ -1,14 +1,14 @@
 import clsx from 'clsx'
-import { HeroType } from '@/enums/article'
-import { articleImageUrl } from '@/components/article/lexical/data'
-import { SiteArticleTheme } from '@/contexts/article-theme'
 import {
   getArticleTheme,
   getArticleThemeStyle,
 } from '@/components/article/theme'
 import type { ArticleDetail } from '@/types/article-detail'
 import { rwdGridContainerClass } from '@/styles/layout'
-import { ARTICLE_RELATED_POST_ANCHOR_ID } from '@/constants/anchor'
+import {
+  ARTICLE_ANCHOR_ID,
+  ARTICLE_CONTENT_ANCHOR_ID,
+} from '@/constants/anchor'
 import { INTERNAL_ROUTES } from '@/constants/routes'
 import Lexical, { contentNodes } from '@/components/article/lexical/rich-text'
 import ArticleToolbar from '@/components/article/toolbar/aside-toolbar'
@@ -59,49 +59,32 @@ export default function ArticlePage({ article }: { article: ArticleDetail }) {
 
   return (
     <article
-      id="article"
+      id={ARTICLE_ANCHOR_ID}
       data-article-theme={theme}
       style={getArticleThemeStyle(theme)}
       className={styles.page}
     >
-      <SiteArticleTheme
-        theme={
-          article.heroType !== HeroType.EMBEDDED &&
-          article.heroSize === 'full' &&
-          articleImageUrl(article.heroImage)
-            ? 'transparent'
-            : theme
-        }
-      />
       {headings.length > 0 && (
         <TableOfContents headings={headings} theme={theme} />
       )}
       <Hero article={article} />
       <div className={clsx(rwdGridContainerClass, styles.body)}>
-        <div className={styles.sidebar}>
-          <aside className={styles.sidebarGroup} aria-label="文章資訊">
-            <SidebarMetadata article={article} />
-          </aside>
-          <div
-            className={clsx(
-              styles.toolbarTrack,
-              topicHref
-                ? '[--article-toolbar-height:306px]'
-                : '[--article-toolbar-height:260px]'
-            )}
-          >
-            <div className={styles.stickyToolbar}>
-              <ArticleToolbar title={article.title} topic={topicHref} />
-            </div>
+        <aside className={styles.metadataTop} aria-label="文章資訊">
+          <SidebarMetadata article={article} />
+        </aside>
+        <div
+          className={clsx(
+            styles.toolbarTrack,
+            topicHref
+              ? '[--article-toolbar-height:306px]'
+              : '[--article-toolbar-height:260px]'
+          )}
+        >
+          <div className={styles.stickyToolbar}>
+            <ArticleToolbar title={article.title} topic={topicHref} />
           </div>
-          <aside className={styles.sidebarGroup} aria-label="文末文章資訊">
-            <SidebarMetadata article={article} />
-          </aside>
         </div>
         <div className={styles.reading}>
-          <aside className={styles.metadataTop} aria-label="文章資訊">
-            <SidebarMetadata article={article} />
-          </aside>
           {hasBrief && (
             <>
               <div className={styles.brief}>
@@ -110,20 +93,20 @@ export default function ArticlePage({ article }: { article: ArticleDetail }) {
               <ArticleDivider brief className={styles.divider} />
             </>
           )}
-          <div className={styles.content} id="article-content">
+          <div className={styles.content} id={ARTICLE_CONTENT_ANCHOR_ID}>
             <div className={styles.prose}>
               <Lexical value={article.content} headingAnchors />
             </div>
             <Followups followups={followups} theme={theme} />
           </div>
-          <aside className={styles.metadataBottom} aria-label="文末文章資訊">
-            <SidebarMetadata article={article} />
-          </aside>
         </div>
+        <aside className={styles.metadataBottom} aria-label="文末文章資訊">
+          <SidebarMetadata article={article} />
+        </aside>
         <div className={styles.support}>
           <SupportBox />
         </div>
-        <div className={styles.copyright} id={ARTICLE_RELATED_POST_ANCHOR_ID}>
+        <div className={styles.copyright}>
           <Copyright
             license={article.copyright}
             publishedDate={article.publishedDate}

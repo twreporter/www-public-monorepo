@@ -1,13 +1,18 @@
 'use client'
 
+import { buildShareUrl, type ShareService } from '@/utils/share-url'
+
 import { useEffect, useId, useRef, useState } from 'react'
 import clsx from 'clsx'
 import { ArticleToolIcon } from '@/components/article/toolbar/control-item'
 
-const services = ['facebook', 'line', 'twitter'] as const
-type Service = (typeof services)[number]
+// Display order; the services themselves are defined in the share-url util.
+const services = [
+  'facebook',
+  'line',
+  'twitter',
+] as const satisfies readonly ShareService[]
 const serviceLabels = { facebook: 'Facebook', line: 'LINE', twitter: 'X' }
-const facebookAppId = '962589903815787'
 
 export default function ShareBy({
   title,
@@ -67,14 +72,12 @@ export default function ShareBy({
     trigger.current?.focus({ preventScroll: true })
   }
 
-  function shareTo(service: Service) {
-    const url = encodeURIComponent(window.location.href)
-    const destinations: Record<Service, string> = {
-      facebook: `https://www.facebook.com/dialog/feed?display=page&app_id=${facebookAppId}&link=${url}&redirect_uri=${encodeURIComponent('https://www.facebook.com/')}`,
-      line: `https://social-plugins.line.me/lineit/share?url=${url}`,
-      twitter: `https://x.com/intent/tweet?url=${url}&text=${encodeURIComponent(`${document.title || title} #報導者`)}`,
-    }
-    window.open(destinations[service], '_blank', 'noopener,noreferrer')
+  function shareTo(service: ShareService) {
+    window.open(
+      buildShareUrl(service, { url: window.location.href, title }),
+      '_blank',
+      'noopener,noreferrer'
+    )
     close()
   }
 

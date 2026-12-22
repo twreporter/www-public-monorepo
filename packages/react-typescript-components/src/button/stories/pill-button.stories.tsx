@@ -80,3 +80,31 @@ export const ToggleIconDisplay: Story = {
     />
   ),
 }
+
+// Passing `href` renders an anchor instead of a button, so the browser can
+// open it in a new tab and crawlers can follow it. A disabled or loading link
+// drops its href, which also removes it from the tab order.
+export const Link: Story = {
+  args: {
+    text: '贊助支持',
+    href: 'https://support.twreporter.org/',
+    target: '_blank',
+    type: PillButton.Type.primary,
+    size: PillButton.Size.l,
+    theme: PillButton.Theme.normal,
+    style: PillButton.Style.dark,
+    disabled: false,
+    loading: false,
+  },
+  parameters: {
+    controls: {
+      exclude: [
+        'className',
+        'leftIconComponent',
+        'rightIconComponent',
+        'showLeft',
+        'showRight',
+      ],
+    },
+  },
+}

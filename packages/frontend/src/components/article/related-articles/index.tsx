@@ -1,5 +1,7 @@
 'use client'
 
+import { ARTICLE_RELATED_POST_ANCHOR_ID } from '@/constants/anchor'
+
 import { useId, useState } from 'react'
 import clsx from 'clsx'
 import { PillButton } from '@twreporter/react-typescript-components/lib/button'
@@ -11,13 +13,11 @@ const PAGE_SIZE = 6
 
 type RelatedArticlesProps = {
   posts: RelatedArticle[]
-  className?: string
   theme?: ArticleTheme
 }
 
 export default function RelatedArticles({
   posts,
-  className,
   theme = 'normal',
 }: RelatedArticlesProps) {
   const [take, setTake] = useState(PAGE_SIZE)
@@ -28,13 +28,12 @@ export default function RelatedArticles({
 
   return (
     <section
-      id="related-articles"
+      id={ARTICLE_RELATED_POST_ANCHOR_ID}
       aria-labelledby={titleId}
       className={clsx(
-        'mx-auto grid w-full max-w-[1440px] grid-cols-4 gap-x-6 gap-y-8 px-6 pb-14 text-[var(--article-primary)]',
+        'scroll-mt-20 mx-auto grid w-full max-w-[1440px] grid-cols-4 gap-x-6 gap-y-8 px-6 pb-14 text-[var(--article-primary)]',
         'tablet:grid-cols-12 tablet:px-8 tablet:pb-16',
-        'desktop:gap-x-8 desktop:gap-y-10 desktop:px-12 desktop:pb-[120px] hd:px-20',
-        className
+        'desktop:gap-x-8 desktop:gap-y-10 desktop:px-12 desktop:pb-[120px] hd:px-20'
       )}
     >
       <div className="col-span-4 tablet:col-span-10 tablet:col-start-2 desktop:col-span-3 desktop:col-start-1 desktop:row-start-1 desktop:max-w-[296px]">
@@ -69,6 +68,7 @@ export default function RelatedArticles({
         <div className="col-span-4 flex justify-center tablet:col-span-10 tablet:col-start-2 desktop:col-span-9 desktop:col-start-4 desktop:row-start-2">
           <PillButton
             text="載入更多文章"
+            aria-controls={listId}
             theme={theme}
             size={PillButton.Size.l}
             type={PillButton.Type.secondary}
