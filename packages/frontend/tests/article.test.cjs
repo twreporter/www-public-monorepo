@@ -42,6 +42,8 @@ const { buildShareUrl } = load('utils/share-url')
 const { isFullscreenHero } = load('components/article/hero/fullscreen')
 const { HeroType } = load('enums/article')
 const { articleHeadings } = load('components/article/lexical/headings')
+const { parseRevalidateSlugs, MAX_SLUGS } = load('utils/revalidate-payload')
+const { articleCacheTag, ARTICLE_CACHE_TAG } = load('constants/cache')
 
 test('CMS links reject authority escapes, script schemes, and control characters', () => {
   for (const url of [
@@ -84,6 +86,34 @@ test('every share service preserves URLs and Unicode titles without double encod
     if (service === 'twitter')
       assert.equal(destination.searchParams.get('text'), `${title} #報導者`)
   }
+})
+
+test('revalidation payloads accept CMS slugs and reject everything else', () => {
+  assert.deepEqual(parseRevalidateSlugs({ slugs: ['a-story', 'x2'] }), [
+    'a-story',
+    'x2',
+  ])
+  for (const body of [
+    null,
+    'a-story',
+    {},
+    { slugs: 'a-story' },
+    { slugs: [] },
+    { slugs: ['a-story', 42] },
+    { slugs: ['Upper-Case'] },
+    { slugs: ['has space'] },
+    { slugs: ['../../etc/passwd'] },
+    { slugs: ['a-story?x=1'] },
+    { slugs: ['a'.repeat(201)] },
+    { slugs: Array.from({ length: MAX_SLUGS + 1 }, (_, i) => `s${i}`) },
+  ]) {
+    assert.equal(parseRevalidateSlugs(body), null, JSON.stringify(body))
+  }
+})
+
+test('article cache tags are namespaced per slug', () => {
+  assert.equal(articleCacheTag('a-story'), `${ARTICLE_CACHE_TAG}:a-story`)
+  assert.notEqual(articleCacheTag('a'), articleCacheTag('b'))
 })
 
 test('the support box renders the donate pill as a real link, with no JS needed', () => {

@@ -14,6 +14,10 @@ import {
   RoleEnum,
 } from './utils/access-control-list'
 import { CREATED_AT, SLUG, UPDATED_AT } from './utils/common-field'
+import {
+  articleRevalidationSlugs,
+  revalidateArticles,
+} from './utils/revalidate'
 import relationshipUtil, {
   type OrderedRelationshipConfig,
 } from './utils/manual-order-relationship'
@@ -370,6 +374,12 @@ const listConfigurations = list({
     },
   },
   hooks: {
+    // Publishing, unpublishing, renaming or deleting a post makes the
+    // frontend's cached copy wrong, so purge it instead of letting the page
+    // sit stale until its own revalidate window closes.
+    afterOperation: async ({ originalItem, item }) => {
+      await revalidateArticles(articleRevalidationSlugs(originalItem, item))
+    },
     resolveInput: async ({ inputData, item, resolvedData, context }) => {
       await relationshipUtil.mutateOrderFieldHook(relatedTopics)({
         inputData,
