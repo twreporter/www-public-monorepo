@@ -6,6 +6,39 @@ const path = require('node:path')
 const { test } = require('node:test')
 const { setTimeout: delay } = require('node:timers/promises')
 
+async function stopServer(server) {
+  if (server.exitCode !== null || server.signalCode !== null) return
+  const exited = once(server, 'exit')
+  server.kill('SIGTERM')
+  await exited
+}
+
+test(
+  'cleanup returns when the server already exited during startup',
+  { timeout: 5000 },
+  async () => {
+    const server = spawn(process.execPath, ['-e', 'process.exit(1)'])
+    await once(server, 'exit')
+    await stopServer(server)
+    assert.equal(server.exitCode, 1)
+  }
+)
+
+test(
+  'cleanup stops a running server and tolerates repeated cleanup',
+  { timeout: 5000 },
+  async () => {
+    const server = spawn(process.execPath, [
+      '-e',
+      'setInterval(() => {}, 1000)',
+    ])
+    await once(server, 'spawn')
+    await stopServer(server)
+    assert.equal(server.signalCode, 'SIGTERM')
+    await stopServer(server)
+  }
+)
+
 // Run after `yarn build`. Uses only a local CMS fixture; no real CMS mutations.
 test(
   'production routes share cached data and webhooks expire it immediately',
@@ -138,7 +171,9 @@ test(
     try {
       let ready = false
       for (let i = 0; i < 100; i++) {
-        if (server.exitCode !== null) throw new Error(`Next exited: ${logs}`)
+        if (server.exitCode !== null || server.signalCode !== null) {
+          throw new Error(`Next exited: ${logs}`)
+        }
         try {
           await get('/')
           ready = true
@@ -217,10 +252,12 @@ test(
       console.error(logs)
       throw error
     } finally {
-      server.kill('SIGTERM')
-      await once(server, 'exit')
-      cms.closeAllConnections()
-      await new Promise((resolve) => cms.close(resolve))
+      try {
+        await stopServer(server)
+      } finally {
+        cms.closeAllConnections()
+        await new Promise((resolve) => cms.close(resolve))
+      }
     }
   }
 )
